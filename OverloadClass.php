@@ -198,8 +198,11 @@ class OverloadClass
 
                 if ($nextIsNamespace) {
                     $phpCodeForNamespace .= $token[1];
-                    if ($token[0] === T_NS_SEPARATOR || $token[0] === T_STRING) {
-                        $namespaceFound .= $token[1];
+                    if ($token[0] === T_NAME_QUALIFIED) {
+                        $namespace = $token[1];
+                        if ($namespace === static::getNameSpace($fullyQualifiedClassName)) {
+                            $namespaceFound = $namespace;
+                        }
                     }
                 }
             } elseif ($nextIsNamespace && $token === ';') {
@@ -317,5 +320,16 @@ class OverloadClass
         });
 
         $phpLines = array_merge($linesBefore, $addUses, $linesAfter);
+    }
+
+    /**
+     * @param string $fullyQualifiedClassName
+     * @return string
+     */
+    protected static function getNameSpace(string $fullyQualifiedClassName): string
+    {
+        $className = strrchr($fullyQualifiedClassName, '\\');
+
+        return str_replace($className, '', $fullyQualifiedClassName);
     }
 }
