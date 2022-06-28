@@ -175,7 +175,7 @@ class OverloadClass
         $addUses = [];
         $isGlobalUse = true;
         $lastUseLine = null;
-        $tokens = token_get_all(implode(null, $phpLines));
+        $tokens = token_get_all(implode($phpLines));
         foreach ($tokens as $index => $token) {
             if (is_array($token)) {
                 if ($token[0] === T_NAMESPACE) {
@@ -220,7 +220,7 @@ class OverloadClass
         static::replaceNamespace($namespaceFound, $phpCodeForNamespace, $phpLines, $namespaceLine);
         static::addUsesInPhpLines($addUses, $phpLines, ($lastUseLine === null ? $namespaceLine : $lastUseLine));
 
-        return implode(null, $phpLines);
+        return implode($phpLines);
     }
 
     /**
