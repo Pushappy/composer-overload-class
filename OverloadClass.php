@@ -194,6 +194,9 @@ class OverloadClass
                 ) {
                     $uses[] = static::getClassNameFromTokens($tokens, $index + 1);
                     $lastUseLine = $token[2];
+                } else if ($isGlobalUse && $token[0] === T_USE && $tokens[$index + 2][0] === T_NAME_QUALIFIED) {
+                    $uses[] = $tokens[$index + 2][1];
+                    $lastUseLine = $token[2];
                 }
 
                 if ($nextIsNamespace) {
