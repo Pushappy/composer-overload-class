@@ -301,7 +301,7 @@ class OverloadClass
         if (substr($className, 0, 1) !== '\\') {
             $alreadyInUses = false;
             foreach ($uses as $use) {
-                if (substr($use, strrpos($use, '\\') + 1) === $className) {
+                if (substr(strrchr('\\' . $use, '\\'), 1) === $className) {
                     $alreadyInUses = true;
                 }
             }
